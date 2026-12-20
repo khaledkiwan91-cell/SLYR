@@ -2,10 +2,17 @@ from __future__ import annotations
 
 import json
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from backend.config import ADMIN_EMAIL, ADMIN_PASSWORD
 from backend.db import db_session, utcnow_iso
 from backend.security import hash_password
+
+_CATALOG_PATH = Path(__file__).resolve().with_name("catalog_snapshot.json")
+
+
+def _load_catalog() -> dict:
+    return json.loads(_CATALOG_PATH.read_text(encoding="utf-8"))
 
 
 def _days_ago_iso(days: int) -> str:
@@ -55,40 +62,17 @@ def seed_database() -> None:
         )
         demo_user_id = cur.lastrowid
 
-        # Collections
+        catalog = _load_catalog()
         collections = [
             (
-                "silver",
-                "Silver Grillz",
-                "925 Sterling & Liquid Chrome",
-                "Mirror-polished .925 sterling silver sculpted into fangs, open-face frames, and gothic star relief.",
-                "/assets/images/prod-silver-star.jpg",
-                1,
-            ),
-            (
-                "gold",
-                "Gold Grillz",
-                "14K & 18K Solid Yellow Gold",
-                "Warm architectural gold with knife-edge satin brushing, deep diamond cuts, and heirloom weight.",
-                "/assets/images/prod-gold-bar.jpg",
-                2,
-            ),
-            (
-                "diamond",
-                "Diamond Grillz",
-                "VVS1 Pavé & Flush Settings",
-                "Hand-set natural and lab-grown VVS diamonds engineered for low-profile comfort and relentless fire.",
-                "/assets/images/prod-diamond-pave.jpg",
-                3,
-            ),
-            (
-                "custom",
-                "Custom Grillz",
-                "Bespoke 1-of-1 Commissions",
-                "Cast directly from your dental impression. Gothic calligraphy, piercing cutouts, fangs, and mixed metals.",
-                "/assets/images/custom-craft.jpg",
-                4,
-            ),
+                c["slug"],
+                c["name"],
+                c["subtitle"],
+                c["description"],
+                c["image_url"],
+                c["sort_order"],
+            )
+            for c in catalog["collections"]
         ]
         conn.executemany(
             """
@@ -98,228 +82,9 @@ def seed_database() -> None:
             collections,
         )
 
-        # Products (12 signature pieces)
-        products = [
-            {
-                "slug": "nocturne-star-chrome-6",
-                "name": "Nocturne Star Chrome — 6 Top",
-                "collection_slug": "silver",
-                "category": "Silver Grillz",
-                "material": "925 Sterling Silver (Rhodium Mirror Finish)",
-                "price_cents": 39000,
-                "compare_at_cents": 46000,
-                "stock": 14,
-                "sku": "SLYR-AG-001",
-                "short_description": "Our signature campaign piece. Hand-engraved gothic eight-point stars across mirror-chrome sterling silver.",
-                "description": "Seen in the SLYR® Campaign 01 hero shoot. Individually lost-wax cast in .925 nickel-free sterling silver and double-plated with platinum-grade rhodium for a razor-sharp liquid chrome mirror. Eight-point star motifs are hand-graved and oxidized slightly at the core so every glint hits with depth.",
-                "specs": {"Purity": ".925 Sterling Silver", "Plating": "Rhodium Liquid Chrome", "Coverage": "6 Top Teeth (Custom Fit)", "Weight": "~11.4 g", "Origin": "Hand-cast in Studio"},
-                "designs": ["Solid Star Relief", "Open-Face Star", "Fang Accent Ends"],
-                "finishes": ["Mirror Chrome", "Brushed Satin", "Oxidized Gothic"],
-                "images": ["/assets/images/prod-silver-star.jpg", "/assets/images/hero-1.jpg", "/assets/images/prod-silver-open.jpg"],
-                "is_featured": 1, "is_best_seller": 1, "is_new_arrival": 1,
-            },
-            {
-                "slug": "eclipse-fang-pair",
-                "name": "Eclipse Canine Fangs — Silver Pair",
-                "collection_slug": "silver",
-                "category": "Silver Grillz",
-                "material": "925 Sterling Silver",
-                "price_cents": 24000,
-                "compare_at_cents": None,
-                "stock": 22,
-                "sku": "SLYR-AG-002",
-                "short_description": "Razor-tapered twin canine caps sculpted to lengthen naturally along your smile line.",
-                "description": "Minimalist menace. Crafted to snap securely over your upper canines with feathered gumline margins for seamless speech and effortless wear. Available in razor sharp or subtle editorial taper.",
-                "specs": {"Purity": ".925 Sterling Silver", "Thickness": "0.65 mm Precision Wall", "Coverage": "2 Canine Caps", "Fit": "Precision Impression Cast", "Hypoallergenic": "Yes, Nickel-Free"},
-                "designs": ["Sharp Fang", "Subtle Fang", "Cross-Engraved Fang"],
-                "finishes": ["Mirror Chrome", "Antiqued Silver"],
-                "images": ["/assets/images/prod-silver-fang.jpg", "/assets/images/prod-silver-star.jpg"],
-                "is_featured": 1, "is_best_seller": 1, "is_new_arrival": 0,
-            },
-            {
-                "slug": "phantom-open-face-8",
-                "name": "Phantom Open-Face Frame — 8 Top",
-                "collection_slug": "silver",
-                "category": "Silver Grillz",
-                "material": "925 Sterling Silver",
-                "price_cents": 44000,
-                "compare_at_cents": 51000,
-                "stock": 9,
-                "sku": "SLYR-AG-003",
-                "short_description": "Architectural chrome window frames outlining your natural enamel in liquid silver.",
-                "description": "For purists who want maximum attitude with whisper-thin precision. The Phantom Open-Face series traces every contour of the front eight teeth with chamfered chrome bezels that catch strobe and candlelight alike.",
-                "specs": {"Purity": ".925 Sterling Silver", "Frame Width": "1.2 mm Bezel", "Coverage": "8 Top Teeth", "Weight": "~7.8 g", "Care": "Microfiber & Ionic Cloth Included"},
-                "designs": ["Full 8-Tooth Window", "Alternating Solid / Open", "Deep Cut Line"],
-                "finishes": ["Mirror Chrome", "Satin Hairline"],
-                "images": ["/assets/images/prod-silver-open.jpg", "/assets/images/hero-3.jpg"],
-                "is_featured": 1, "is_best_seller": 0, "is_new_arrival": 1,
-            },
-            {
-                "slug": "velvet-dagger-bottom-6",
-                "name": "Velvet Dagger — 6 Bottom Silver",
-                "collection_slug": "silver",
-                "category": "Silver Grillz",
-                "material": "925 Sterling Silver",
-                "price_cents": 34000,
-                "compare_at_cents": None,
-                "stock": 12,
-                "sku": "SLYR-AG-004",
-                "short_description": "Deep-cut vertical drip striations sculpted across a low-profile bottom six set.",
-                "description": "Engineered specifically for the lower arch with ultra-smooth inner curves so you forget you're wearing armor until you speak. Deep hand-carved dagger flutes pull burgundy and silver reflections into every ridge.",
-                "specs": {"Purity": ".925 Sterling Silver", "Coverage": "6 Bottom Teeth", "Texture": "Hand-Cut Dagger Flutes", "Weight": "~9.2 g"},
-                "designs": ["Dagger Flutes", "Smooth Mirror", "Perm-Cut Deep Lines"],
-                "finishes": ["Mirror Chrome", "Oxidized Relief"],
-                "images": ["/assets/images/prod-silver-drip.jpg", "/assets/images/prod-silver-star.jpg"],
-                "is_featured": 0, "is_best_seller": 1, "is_new_arrival": 0,
-            },
-            {
-                "slug": "sovereign-18k-mirror-6",
-                "name": "Sovereign 18K Mirror — 6 Top",
-                "collection_slug": "gold",
-                "category": "Gold Grillz",
-                "material": "18K Solid Yellow Gold",
-                "price_cents": 148000,
-                "compare_at_cents": None,
-                "stock": 6,
-                "sku": "SLYR-AU-001",
-                "short_description": "Unapologetic heirloom weight in solid 18K yellow gold with deep-cut separation lines.",
-                "description": "Cast from ethically refined 18K solid yellow gold — never plated, never hollow. Each tooth is individually sculpted and mirror-lapped on leather wheels for that unmistakable liquid-gold sheen associated with royalty and downtown icons.",
-                "specs": {"Purity": "18K Solid Yellow Gold (750)", "Coverage": "6 Top Teeth", "Weight": "~14.6 g", "Hallmark": "Stamped 750 + SLYR®"},
-                "designs": ["Classic Deep-Cut", "Straight Bar", "Fang Pair Ends"],
-                "finishes": ["High Mirror Polish", "Brushed Velvet Satin", "Diamond Dust"],
-                "images": ["/assets/images/prod-gold-bar.jpg", "/assets/images/hero-2.jpg"],
-                "is_featured": 1, "is_best_seller": 1, "is_new_arrival": 0,
-            },
-            {
-                "slug": "baroque-gold-open-4",
-                "name": "Baroque Frame 14K — 4 Top",
-                "collection_slug": "gold",
-                "category": "Gold Grillz",
-                "material": "14K Solid Yellow Gold",
-                "price_cents": 89000,
-                "compare_at_cents": 99000,
-                "stock": 8,
-                "sku": "SLYR-AU-002",
-                "short_description": "Four-tooth sculptural gold outlines with micro-beaded Florentine edge texture.",
-                "description": "Old-world Venetian engraving meets hip-hop minimalism. Hand-beaded 14K yellow gold frames wrap around the front four teeth for a refined statement that transitions from studio sessions to black-tie galas.",
-                "specs": {"Purity": "14K Solid Yellow Gold (585)", "Coverage": "4 Top Teeth", "Edge Work": "Hand Milgrain Beading", "Weight": "~6.4 g"},
-                "designs": ["Open Frame", "Half-Solid Drop", "Star Corner Accent"],
-                "finishes": ["Mirror Gold", "Florentine Satin"],
-                "images": ["/assets/images/prod-gold-open.jpg", "/assets/images/prod-gold-bar.jpg"],
-                "is_featured": 0, "is_best_seller": 0, "is_new_arrival": 1,
-            },
-            {
-                "slug": "crimson-signet-fang-gold",
-                "name": "Crimson Signet Fang — 18K Set",
-                "collection_slug": "gold",
-                "category": "Gold Grillz",
-                "material": "18K Solid Gold & Lab Ruby",
-                "price_cents": 112000,
-                "compare_at_cents": None,
-                "stock": 4,
-                "sku": "SLYR-AU-003",
-                "short_description": "Twin solid 18K gold fangs flush-set with deep burgundy pigeon-blood rubies.",
-                "description": "Pure SLYR® DNA. Two hand-carved 18K yellow gold canine fangs anchored with 2mm deep-burgundy lab rubies in low-profile gypsy settings. Subtle in shadow, lethal in flash photography.",
-                "specs": {"Purity": "18K Solid Gold", "Stones": "2 × 2mm Deep Burgundy Lab Rubies", "Coverage": "2 Canine Caps", "Setting": "Flush Gypsy Set"},
-                "designs": ["Flush Ruby Fang", "Starburst Ruby Fang", "No-Stone Classic"],
-                "finishes": ["Mirror Polish", "Antiqued Gold"],
-                "images": ["/assets/images/prod-gold-ruby.jpg", "/assets/images/hero-2.jpg"],
-                "is_featured": 1, "is_best_seller": 0, "is_new_arrival": 1,
-            },
-            {
-                "slug": "astral-vvs-iced-8",
-                "name": "Astral VVS1 Iced — 8 Top",
-                "collection_slug": "diamond",
-                "category": "Diamond Grillz",
-                "material": "18K White Gold + VVS1 Diamonds",
-                "price_cents": 320000,
-                "compare_at_cents": 365000,
-                "stock": 3,
-                "sku": "SLYR-DM-001",
-                "short_description": "Over 3.4 carats of micro-pavé VVS1 diamonds locked into hand-sculpted white gold.",
-                "description": "Engineered under 40× magnification for zero-snag perfection. Honeycomb micro-pavé seats over 210 matched VVS1 colorless diamonds seamlessly edge-to-edge across eight upper teeth. Delivered in a numbered burgundy velvet vault box with gemologist dossier.",
-                "specs": {"Metal": "18K Solid White Gold", "Stones": "3.42 ct VVS1 / D-E Color Diamonds", "Setting": "Honeycomb Micro-Pavé", "Coverage": "8 Top Teeth", "Certificate": "IGI / Studio Dossier Included"},
-                "designs": ["Full Honeycomb Pavé", "Star Void Cutout", "Iced Fang Ends"],
-                "finishes": ["Mirror Rhodium", "Black Rhodium Prongs"],
-                "images": ["/assets/images/prod-diamond-pave.jpg", "/assets/images/hero-3.jpg"],
-                "is_featured": 1, "is_best_seller": 1, "is_new_arrival": 1,
-            },
-            {
-                "slug": "siren-baguette-bottom-6",
-                "name": "Siren Baguette Channel — 6 Bottom",
-                "collection_slug": "diamond",
-                "category": "Diamond Grillz",
-                "material": "Platinum-Plated 925 / VVS Moissanite or Lab Diamond",
-                "price_cents": 165000,
-                "compare_at_cents": None,
-                "stock": 5,
-                "sku": "SLYR-DM-002",
-                "short_description": "Step-cut baguette stones aligned like architecture across a gleaming lower six bar.",
-                "description": "For flashes of icy mirror light rather than glitter. Straight-cut baguettes sit dead-flat in a precision channel framed by ultra-clean chrome walls. Available in VVS1 lab diamonds or custom-upgraded natural stones.",
-                "specs": {"Metal": "14K White Gold", "Stones": "1.95 ct Step-Cut Baguettes", "Coverage": "6 Bottom Teeth", "Cut Grade": "Excellent / VVS1"},
-                "designs": ["Continuous Baguette Bar", "Split Center Gap", "Mixed Round + Baguette"],
-                "finishes": ["Liquid Chrome", "Brushed Platinum"],
-                "images": ["/assets/images/prod-diamond-baguette.jpg", "/assets/images/prod-diamond-pave.jpg"],
-                "is_featured": 0, "is_best_seller": 1, "is_new_arrival": 0,
-            },
-            {
-                "slug": "halo-dust-scatter-4",
-                "name": "Halo Starlight Scatter — 4 Top",
-                "collection_slug": "diamond",
-                "category": "Diamond Grillz",
-                "material": "925 Sterling Silver + Flush VVS Diamonds",
-                "price_cents": 78000,
-                "compare_at_cents": None,
-                "stock": 10,
-                "sku": "SLYR-DM-003",
-                "short_description": "Starburst-engraved chrome silver dotted with flush-set diamond pinpoints.",
-                "description": "Understated firepower. Hand-cut star rays surround individual 1.5mm VVS diamonds recessed directly into liquid chrome sterling silver — catching light like constellations across a dark velvet sky.",
-                "specs": {"Metal": "925 Sterling Silver (Rhodium)", "Stones": "0.36 ct VVS Flush Diamonds", "Coverage": "4 Top Teeth", "Profile": "Ultra-Thin Everyday Fit"},
-                "designs": ["Constellation Scatter", "Center Star Only", "Cross Rays"],
-                "finishes": ["Mirror Chrome", "Satin Matte"],
-                "images": ["/assets/images/prod-silver-star.jpg", "/assets/images/prod-diamond-pave.jpg"],
-                "is_featured": 0, "is_best_seller": 0, "is_new_arrival": 1,
-            },
-            {
-                "slug": "atelier-bespoke-deposit",
-                "name": "Atelier 1-of-1 Bespoke Commission",
-                "collection_slug": "custom",
-                "category": "Custom Grillz",
-                "material": "Choice of 925 Silver / 14K / 18K / Platinum",
-                "price_cents": 25000,
-                "compare_at_cents": None,
-                "stock": 50,
-                "sku": "SLYR-CST-001",
-                "short_description": "Design retainer & home impression kit deposit — fully credited toward your custom piece.",
-                "description": "Start a completely one-of-one commission with the SLYR® master bench. Includes our luxury two-putty dental impression kit (dispatched worldwide), a 1-on-1 design consultation, 3D CAD wax preview, and full $250 credit applied directly toward your final custom build.",
-                "specs": {"Includes": "Impression Kit + Return Shipping + CAD Render", "Credit": "100% Applied to Final Quote", "Lead Time": "14–21 Business Days", "Revisions": "2 Free CAD Design Revisions"},
-                "designs": ["Custom Gothic Script", "Mixed Metal Split", "Pierced Drip / Cutout"],
-                "finishes": ["Mirror Chrome", "Brushed Satin", "Oxidized Gothic", "Ice Pavé"],
-                "images": ["/assets/images/custom-craft.jpg", "/assets/images/hero-3.jpg"],
-                "is_featured": 1, "is_best_seller": 0, "is_new_arrival": 1,
-            },
-            {
-                "slug": "obsidian-chrome-single-cap",
-                "name": "Obsidian Chrome Single Cap",
-                "collection_slug": "custom",
-                "category": "Custom Grillz",
-                "material": "925 Sterling Silver (Black Rhodium or Chrome)",
-                "price_cents": 16000,
-                "compare_at_cents": None,
-                "stock": 30,
-                "sku": "SLYR-CST-002",
-                "short_description": "One precision tooth cap tailored to any position — smooth, engraved, or star-cut.",
-                "description": "The gateway into SLYR®. Order a single sculpted cap for an incisor, canine, or premolar in gleaming liquid chrome or deep obsidian black rhodium. Mix multiple single caps across your smile for an asymmetrical editorial look.",
-                "specs": {"Purity": ".925 Sterling Silver", "Coverage": "1 Single Tooth (Any Position)", "Lead Time": "10–14 Business Days", "Packaging": "Burgundy Microsuede Vault Pouch"},
-                "designs": ["Smooth Mirror", "Engraved Star", "Open Heart Cutout", "Gothic Initial"],
-                "finishes": ["Mirror Chrome", "Obsidian Black Rhodium", "Brushed Silver"],
-                "images": ["/assets/images/prod-silver-fang.jpg", "/assets/images/custom-craft.jpg"],
-                "is_featured": 0, "is_best_seller": 1, "is_new_arrival": 0,
-            },
-        ]
-
+        products = catalog["products"]
         product_id_map: dict[str, int] = {}
-        for idx, p in enumerate(products):
+        for p in products:
             cur = conn.execute(
                 """
                 INSERT INTO products (
@@ -327,16 +92,16 @@ def seed_database() -> None:
                     price_cents, compare_at_cents, stock, sku,
                     short_description, description, specs_json,
                     designs_json, finishes_json, images_json,
-                    is_featured, is_best_seller, is_new_arrival, is_active, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
+                    is_featured, is_best_seller, is_new_arrival, is_drop, is_active, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     p["slug"], p["name"], p["collection_slug"], p["category"], p["material"],
                     p["price_cents"], p["compare_at_cents"], p["stock"], p["sku"],
                     p["short_description"], p["description"], json.dumps(p["specs"]),
                     json.dumps(p["designs"]), json.dumps(p["finishes"]), json.dumps(p["images"]),
-                    p["is_featured"], p["is_best_seller"], p["is_new_arrival"],
-                    _days_ago_iso(30 - idx * 2),
+                    p["is_featured"], p["is_best_seller"], p["is_new_arrival"], p["is_drop"], p["is_active"],
+                    p["created_at"],
                 ),
             )
             product_id_map[p["slug"]] = cur.lastrowid
@@ -377,12 +142,12 @@ def seed_database() -> None:
 
         # Reviews (verified + editorial photos)
         reviews = [
-            (product_id_map["nocturne-star-chrome-6"], demo_user_id, "Naya Laurent", "New York, NY", 5, "Literally looks like liquid mirror", "The snap fit on my top six is insane — zero slipping when I talk or shoot video. The star engravings catch burgundy club light like nothing else I own.", "/assets/images/lookbook-2.jpg", 1, 1, 1, _days_ago_iso(6)),
-            (product_id_map["eclipse-fang-pair"], None, "Kairo Mercer", "London, UK", 5, "Sharpest silhouette in my collection", "Took the impression kit in 10 minutes, mailed it back, and two weeks later these fangs showed up in a velvet box that feels like a museum piece.", "/assets/images/prod-silver-fang.jpg", 1, 1, 1, _days_ago_iso(11)),
-            (product_id_map["sovereign-18k-mirror-6"], None, "Darius V.", "Los Angeles, CA", 5, "Heirloom weight, zero gimmicks", "Real solid 18K gold you can feel the second you pick it up. Deep separation cuts look completely natural on camera. Already commissioned a matching bottom 6.", "/assets/images/prod-gold-bar.jpg", 1, 1, 1, _days_ago_iso(14)),
-            (product_id_map["astral-vvs-iced-8"], None, "Mila K.", "Paris, FR", 5, "Blindly brilliant under flash", "Wore the Astral VVS set for fashion week. Smooth inside edge, zero snagging, and the sparkle under flash photography stopped every room I walked into.", "/assets/images/lookbook-1.jpg", 1, 1, 1, _days_ago_iso(9)),
-            (product_id_map["phantom-open-face-8"], None, "Zayd H.", "Cairo, EG", 5, "Minimalist perfection", "Asked for brushed satin instead of mirror chrome and the atelier nailed it. WhatsApp updates kept me informed at every casting stage.", "", 1, 1, 0, _days_ago_iso(4)),
-            (product_id_map["velvet-dagger-bottom-6"], None, "Rhea Cole", "Toronto, CA", 4, "Unreal detail, worth the wait", "Took 17 business days from impression receipt to doorstep, which was inside the estimate. The dagger flutes look sculptural up close.", "", 1, 1, 0, _days_ago_iso(19)),
+            (product_id_map["sculpted-tribal-crest-cast"], demo_user_id, "Naya Laurent", "New York, NY", 5, "Literally looks like liquid mirror", "The snap fit on my top six is insane — zero slipping when I talk or shoot video. The star engravings catch burgundy club light like nothing else I own.", "/assets/images/lookbook-2.jpg", 1, 1, 1, _days_ago_iso(6)),
+            (product_id_map["swirl-ribbon-fang-grillz"], None, "Kairo Mercer", "London, UK", 5, "Sharpest silhouette in my collection", "Took the impression kit in 10 minutes, mailed it back, and two weeks later these fangs showed up in a velvet box that feels like a museum piece.", "/assets/images/products/slyr-prod-03-swirl-fang.jpg", 1, 1, 1, _days_ago_iso(11)),
+            (product_id_map["baroque-filigree-top-bottom-set"], None, "Darius V.", "Los Angeles, CA", 5, "Heirloom weight, zero gimmicks", "Real solid 18K gold you can feel the second you pick it up. Deep separation cuts look completely natural on camera. Already commissioned a matching bottom 6.", "/assets/images/products/slyr-prod-13-baroque-filigree.jpg", 1, 1, 1, _days_ago_iso(14)),
+            (product_id_map["iced-dragon-top-bottom-set"], None, "Mila K.", "Paris, FR", 5, "Blindly brilliant under flash", "Wore the Astral VVS set for fashion week. Smooth inside edge, zero snagging, and the sparkle under flash photography stopped every room I walked into.", "/assets/images/lookbook-1.jpg", 1, 1, 1, _days_ago_iso(9)),
+            (product_id_map["open-star-single-cap"], None, "Zayd H.", "Cairo, EG", 5, "Minimalist perfection", "Asked for brushed satin instead of mirror chrome and the atelier nailed it. WhatsApp updates kept me informed at every casting stage.", "", 1, 1, 0, _days_ago_iso(4)),
+            (product_id_map["flame-cutout-single-cap"], None, "Rhea Cole", "Toronto, CA", 4, "Unreal detail, worth the wait", "Took 17 business days from impression receipt to doorstep, which was inside the estimate. The dagger flutes look sculptural up close.", "", 1, 1, 0, _days_ago_iso(19)),
         ]
         conn.executemany(
             """
@@ -420,9 +185,9 @@ def seed_database() -> None:
                 "pay_method": "bank_transfer", "pay_status": "paid",
                 "prod_status": "finishing", "ship_status": "preparing",
                 "tracking": "DHL-SLYR-8841209", "eta": _days_ahead_date(5),
-                "subtotal": 39000, "discount": 3900, "shipping": 0, "total": 35100, "code": "ATTITUDE10",
+                "subtotal": 135000, "discount": 13500, "shipping": 0, "total": 121500, "code": "ATTITUDE10",
                 "days_ago": 8,
-                "item": ("nocturne-star-chrome-6", "Nocturne Star Chrome — 6 Top", 39000, 1, "Solid Star Relief", "Mirror Chrome", "6 Top"),
+                "item": ("sculpted-tribal-crest-cast", "Sculpted Tribal Crest (Dental Cast)", 135000, 1, "Signature", "To be specified", "Custom"),
                 "events": [
                     ("order", "Order Placed", "Order received with code ATTITUDE10 applied.", 8),
                     ("payment", "Wire Payment Verified", "Bank transfer cleared and verified by SLYR® Atelier.", 7),
@@ -442,7 +207,7 @@ def seed_database() -> None:
                 "tracking": "FDX-992104512", "eta": _days_ago_iso(2)[:10],
                 "subtotal": 148000, "discount": 0, "shipping": 0, "total": 148000, "code": "",
                 "days_ago": 19,
-                "item": ("sovereign-18k-mirror-6", "Sovereign 18K Mirror — 6 Top", 148000, 1, "Classic Deep-Cut", "High Mirror Polish", "6 Top"),
+                "item": ("baroque-filigree-top-bottom-set", "Baroque Filigree Top & Bottom Set", 148000, 1, "Signature", "To be specified", "Top & Bottom"),
                 "events": [
                     ("order", "Order Placed", "Solid 18K commission opened.", 19),
                     ("payment", "Wire Payment Verified", "Full payment confirmed.", 18),
@@ -460,9 +225,9 @@ def seed_database() -> None:
                 "pay_method": "cod", "pay_status": "pending",
                 "prod_status": "impression_kit_sent", "ship_status": "not_shipped",
                 "tracking": "DHL-KIT-449012", "eta": _days_ahead_date(18),
-                "subtotal": 320000, "discount": 0, "shipping": 2500, "total": 322500, "code": "",
+                "subtotal": 150000, "discount": 0, "shipping": 2500, "total": 152500, "code": "",
                 "days_ago": 3,
-                "item": ("astral-vvs-iced-8", "Astral VVS1 Iced — 8 Top", 320000, 1, "Full Honeycomb Pavé", "Mirror Rhodium", "8 Top"),
+                "item": ("iced-dragon-top-bottom-set", "Iced Dragon Top & Bottom Set", 150000, 1, "Signature", "To be specified", "Top & Bottom"),
                 "events": [
                     ("order", "Order Placed", "Order awaiting deposit/COD verification.", 3),
                     ("production", "Impression Kit Dispatched", "Two-putty impression kit sent via DHL Express.", 1),
@@ -504,7 +269,7 @@ def seed_database() -> None:
                 """,
                 (
                     oid, product_id_map[slug], pname, slug,
-                    products[0]["images"][0] if slug == "nocturne-star-chrome-6" else "/assets/images/prod-gold-bar.jpg" if slug == "sovereign-18k-mirror-6" else "/assets/images/prod-diamond-pave.jpg",
+                    next(item["images"][0] for item in products if item["slug"] == slug),
                     price, qty, design, finish, teeth,
                 ),
             )

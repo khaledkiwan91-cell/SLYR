@@ -1,0 +1,424 @@
+{
+  "source": "data/slyr.db",
+  "collections": [
+    {
+      "slug": "silver",
+      "name": "Silver Grillz",
+      "subtitle": "SILVER COLLECTION",
+      "description": "Custom-made silver grillz pieces from the SLYR® catalog.",
+      "image_url": "/assets/images/products/slyr-prod-05-open-star-cap.jpg",
+      "sort_order": 1
+    },
+    {
+      "slug": "custom",
+      "name": "Custom Grillz",
+      "subtitle": "CUSTOM ARCHIVE",
+      "description": "Bespoke designs from the SLYR® archive.",
+      "image_url": "/assets/images/products/slyr-prod-13-baroque-filigree.jpg",
+      "sort_order": 2
+    },
+    {
+      "slug": "fang",
+      "name": "Fang Grillz",
+      "subtitle": "FANG COLLECTION",
+      "description": "Sharp canine and fang grillz designs.",
+      "image_url": "/assets/images/products/slyr-prod-10-mirror-fang-set.jpg",
+      "sort_order": 3
+    },
+    {
+      "slug": "diamond",
+      "name": "Diamond Grillz",
+      "subtitle": "STONE-SET COLLECTION",
+      "description": "Stone-set and gem-framed grillz designs.",
+      "image_url": "/assets/images/products/slyr-prod-06-obsidian-halo-set.jpg",
+      "sort_order": 4
+    },
+    {
+      "slug": "statement",
+      "name": "Statement Pieces",
+      "subtitle": "STATEMENT ARCHIVE",
+      "description": "Bold sculptural and statement grillz designs.",
+      "image_url": "/assets/images/products/slyr-prod-09-script-statement.jpg",
+      "sort_order": 5
+    }
+  ],
+  "products": [
+    {
+      "slug": "sculpted-tribal-crest-cast",
+      "name": "Sculpted Tribal Crest (Dental Cast)",
+      "collection_slug": "custom",
+      "category": "Custom Grillz",
+      "material": "To be specified",
+      "price_cents": 135000,
+      "compare_at_cents": 175000,
+      "stock": 1,
+      "sku": "SLYR-IMP-001",
+      "short_description": "Organic tribal filigree cap photographed on plaster dental cast.",
+      "description": "Imported from the initial SLYR® upload. Temporary name and placeholder specs — update exact material, finish, and pricing in the Admin Dashboard.",
+      "is_featured": 1,
+      "is_best_seller": 0,
+      "is_new_arrival": 1,
+      "is_drop": 0,
+      "is_active": 1,
+      "created_at": "2026-12-20T00:31:12+00:00",
+      "specs": {},
+      "designs": [
+        "Signature"
+      ],
+      "finishes": [
+        "To be specified"
+      ],
+      "images": [
+        "/assets/images/products/slyr-prod-01-tribal-cast.jpg"
+      ]
+    },
+    {
+      "slug": "flame-cutout-single-cap",
+      "name": "Flame Cutout Single Cap",
+      "collection_slug": "silver",
+      "category": "Silver Grillz",
+      "material": "To be specified",
+      "price_cents": 100000,
+      "compare_at_cents": 125000,
+      "stock": 1,
+      "sku": "SLYR-IMP-002",
+      "short_description": "Single open flame-silhouette tooth cap.",
+      "description": "Imported from the initial SLYR® upload. Temporary name and placeholder specs — update exact material, tooth options, and pricing in the Admin Dashboard.",
+      "is_featured": 1,
+      "is_best_seller": 1,
+      "is_new_arrival": 1,
+      "is_drop": 0,
+      "is_active": 1,
+      "created_at": "2026-12-20T00:31:12+00:00",
+      "specs": {},
+      "designs": [
+        "Signature"
+      ],
+      "finishes": [
+        "To be specified"
+      ],
+      "images": [
+        "/assets/images/products/slyr-prod-02-flame-cap.jpg"
+      ]
+    },
+    {
+      "slug": "swirl-ribbon-fang-grillz",
+      "name": "Swirl Ribbon Fang Grillz",
+      "collection_slug": "fang",
+      "category": "Fang Grillz",
+      "material": "To be specified",
+      "price_cents": 129000,
+      "compare_at_cents": 165000,
+      "stock": 1,
+      "sku": "SLYR-IMP-003",
+      "short_description": "Organic swirling ribbon frames with tapered fang tips. (Image flagged for manual cleanup — contains video play overlay & caption.)",
+      "description": "Imported from the initial SLYR® upload. Flagged for manual review: source image contains a play-button icon and text caption. Update exact material and pricing in Admin.",
+      "is_featured": 0,
+      "is_best_seller": 0,
+      "is_new_arrival": 1,
+      "is_drop": 1,
+      "is_active": 1,
+      "created_at": "2026-12-20T00:31:12+00:00",
+      "specs": {},
+      "designs": [
+        "Signature"
+      ],
+      "finishes": [
+        "To be specified"
+      ],
+      "images": [
+        "/assets/images/products/slyr-prod-03-swirl-fang.jpg"
+      ]
+    },
+    {
+      "slug": "star-heart-cross-trio",
+      "name": "Star, Heart & Cross Trio",
+      "collection_slug": "silver",
+      "category": "Silver Grillz",
+      "material": "To be specified",
+      "price_cents": 115000,
+      "compare_at_cents": 145000,
+      "stock": 1,
+      "sku": "SLYR-IMP-004",
+      "short_description": "Three-tooth linked set featuring starburst cross, open heart, and star cutout.",
+      "description": "Imported from the initial SLYR® upload. Temporary name and placeholder specs — update exact material, fit, and pricing in the Admin Dashboard.",
+      "is_featured": 1,
+      "is_best_seller": 1,
+      "is_new_arrival": 0,
+      "is_drop": 0,
+      "is_active": 1,
+      "created_at": "2026-12-20T00:31:12+00:00",
+      "specs": {},
+      "designs": [
+        "Signature"
+      ],
+      "finishes": [
+        "To be specified"
+      ],
+      "images": [
+        "/assets/images/products/slyr-prod-04-star-heart-cross.jpg"
+      ]
+    },
+    {
+      "slug": "open-star-single-cap",
+      "name": "Open Star Single Cap",
+      "collection_slug": "silver",
+      "category": "Silver Grillz",
+      "material": "To be specified",
+      "price_cents": 105000,
+      "compare_at_cents": 130000,
+      "stock": 1,
+      "sku": "SLYR-IMP-005",
+      "short_description": "Minimalist open-frame star silhouette for a single upper tooth.",
+      "description": "Imported from the initial SLYR® upload. Temporary name and placeholder specs — update exact material and pricing in the Admin Dashboard.",
+      "is_featured": 1,
+      "is_best_seller": 1,
+      "is_new_arrival": 0,
+      "is_drop": 0,
+      "is_active": 1,
+      "created_at": "2026-12-20T00:31:12+00:00",
+      "specs": {},
+      "designs": [
+        "Signature"
+      ],
+      "finishes": [
+        "To be specified"
+      ],
+      "images": [
+        "/assets/images/products/slyr-prod-05-open-star-cap.jpg"
+      ]
+    },
+    {
+      "slug": "obsidian-halo-top-bottom-set",
+      "name": "Obsidian Halo Top & Bottom Set",
+      "collection_slug": "diamond",
+      "category": "Diamond Grillz",
+      "material": "To be specified",
+      "price_cents": 145000,
+      "compare_at_cents": 185000,
+      "stock": 1,
+      "sku": "SLYR-IMP-006",
+      "short_description": "Full top and bottom dark-center grillz framed by stone-set borders.",
+      "description": "Imported from the initial SLYR® upload. Exact stone type and metal purity to be confirmed by SLYR® in the Admin Dashboard.",
+      "is_featured": 1,
+      "is_best_seller": 1,
+      "is_new_arrival": 0,
+      "is_drop": 1,
+      "is_active": 1,
+      "created_at": "2026-12-20T00:31:12+00:00",
+      "specs": {},
+      "designs": [
+        "Signature"
+      ],
+      "finishes": [
+        "To be specified"
+      ],
+      "images": [
+        "/assets/images/products/slyr-prod-06-obsidian-halo-set.jpg"
+      ]
+    },
+    {
+      "slug": "iced-dragon-top-bottom-set",
+      "name": "Iced Dragon Top & Bottom Set",
+      "collection_slug": "statement",
+      "category": "Statement Pieces",
+      "material": "To be specified",
+      "price_cents": 150000,
+      "compare_at_cents": 195000,
+      "stock": 1,
+      "sku": "SLYR-IMP-007",
+      "short_description": "Sculpted stone-set dragon motif spanning top and bottom arches. (Image flagged for manual cleanup — contains caption & handle.)",
+      "description": "Imported from the initial SLYR® upload. Flagged for manual review: source image contains social text/handle overlay. Confirm stone/material specs and pricing in Admin.",
+      "is_featured": 1,
+      "is_best_seller": 0,
+      "is_new_arrival": 1,
+      "is_drop": 1,
+      "is_active": 1,
+      "created_at": "2026-12-20T00:31:12+00:00",
+      "specs": {},
+      "designs": [
+        "Signature"
+      ],
+      "finishes": [
+        "To be specified"
+      ],
+      "images": [
+        "/assets/images/products/slyr-prod-07-dragon-statement.jpg"
+      ]
+    },
+    {
+      "slug": "iced-wing-fang-grillz",
+      "name": "Iced Wing Fang Grillz",
+      "collection_slug": "fang",
+      "category": "Fang Grillz",
+      "material": "To be specified",
+      "price_cents": 139000,
+      "compare_at_cents": 170000,
+      "stock": 1,
+      "sku": "SLYR-IMP-008",
+      "short_description": "Stone-set winged canine fangs with sharp gothic silhouette. (Image flagged for manual review — contains watermark.)",
+      "description": "Imported from the initial SLYR® upload. Flagged for manual review: source image displays a third-party watermark ('LIBERO'). Update specs and pricing in Admin.",
+      "is_featured": 0,
+      "is_best_seller": 1,
+      "is_new_arrival": 1,
+      "is_drop": 1,
+      "is_active": 1,
+      "created_at": "2026-12-20T00:31:12+00:00",
+      "specs": {},
+      "designs": [
+        "Signature"
+      ],
+      "finishes": [
+        "To be specified"
+      ],
+      "images": [
+        "/assets/images/products/slyr-prod-08-iced-wing-fang.jpg"
+      ]
+    },
+    {
+      "slug": "script-lettering-custom-grillz",
+      "name": "Script Lettering Statement Grillz",
+      "collection_slug": "statement",
+      "category": "Statement Pieces",
+      "material": "To be specified",
+      "price_cents": 125000,
+      "compare_at_cents": 160000,
+      "stock": 1,
+      "sku": "SLYR-IMP-009",
+      "short_description": "Editorial B&W custom lowercase script lettering across upper teeth.",
+      "description": "Imported from the initial SLYR® upload. Temporary name and placeholder specs — update lettering customization, material, and pricing in Admin.",
+      "is_featured": 1,
+      "is_best_seller": 0,
+      "is_new_arrival": 0,
+      "is_drop": 1,
+      "is_active": 1,
+      "created_at": "2026-12-20T00:31:12+00:00",
+      "specs": {},
+      "designs": [
+        "Signature"
+      ],
+      "finishes": [
+        "To be specified"
+      ],
+      "images": [
+        "/assets/images/products/slyr-prod-09-script-statement.jpg"
+      ]
+    },
+    {
+      "slug": "mirror-chrome-fang-full-set",
+      "name": "Mirror Chrome Fang Full Set",
+      "collection_slug": "fang",
+      "category": "Fang Grillz",
+      "material": "To be specified",
+      "price_cents": 142000,
+      "compare_at_cents": 180000,
+      "stock": 1,
+      "sku": "SLYR-IMP-010",
+      "short_description": "Solid high-polish top & bottom full set with sculpted sharp canine fangs.",
+      "description": "Imported from the initial SLYR® upload. Temporary name and placeholder specs — update exact material, tooth count, and pricing in Admin.",
+      "is_featured": 1,
+      "is_best_seller": 1,
+      "is_new_arrival": 0,
+      "is_drop": 0,
+      "is_active": 1,
+      "created_at": "2026-12-20T00:31:12+00:00",
+      "specs": {},
+      "designs": [
+        "Signature"
+      ],
+      "finishes": [
+        "To be specified"
+      ],
+      "images": [
+        "/assets/images/products/slyr-prod-10-mirror-fang-set.jpg"
+      ]
+    },
+    {
+      "slug": "star-cutout-split-set",
+      "name": "Star Cutout Split Set",
+      "collection_slug": "custom",
+      "category": "Custom Grillz",
+      "material": "To be specified",
+      "price_cents": 119000,
+      "compare_at_cents": 155000,
+      "stock": 1,
+      "sku": "SLYR-IMP-011",
+      "short_description": "Editorial B&W pairing: oversized upper open-star cap with star-cut lower row.",
+      "description": "Imported from the initial SLYR® upload. Temporary name and placeholder specs — confirm material, coverage, and pricing in Admin.",
+      "is_featured": 1,
+      "is_best_seller": 1,
+      "is_new_arrival": 1,
+      "is_drop": 0,
+      "is_active": 1,
+      "created_at": "2026-12-20T00:31:12+00:00",
+      "specs": {},
+      "designs": [
+        "Signature"
+      ],
+      "finishes": [
+        "To be specified"
+      ],
+      "images": [
+        "/assets/images/products/slyr-prod-11-star-split-set.jpg"
+      ]
+    },
+    {
+      "slug": "star-cross-gem-cluster-set",
+      "name": "Star & Cross Gem Cluster Set",
+      "collection_slug": "diamond",
+      "category": "Diamond Grillz",
+      "material": "To be specified",
+      "price_cents": 110000,
+      "compare_at_cents": 140000,
+      "stock": 1,
+      "sku": "SLYR-IMP-012",
+      "short_description": "Crystal/gem cluster stars, hearts, and cross motifs. (Flagged for manual categorization: tooth gems vs grillz.)",
+      "description": "Imported from the initial SLYR® upload. Flagged for manual categorization — appears to depict tooth gems/adhesives rather than removable grillz. Update in Admin.",
+      "is_featured": 0,
+      "is_best_seller": 0,
+      "is_new_arrival": 1,
+      "is_drop": 0,
+      "is_active": 1,
+      "created_at": "2026-12-20T00:31:12+00:00",
+      "specs": {},
+      "designs": [
+        "Signature"
+      ],
+      "finishes": [
+        "To be specified"
+      ],
+      "images": [
+        "/assets/images/products/slyr-prod-12-gem-cluster-set.jpg"
+      ]
+    },
+    {
+      "slug": "baroque-filigree-top-bottom-set",
+      "name": "Baroque Filigree Top & Bottom Set",
+      "collection_slug": "custom",
+      "category": "Custom Grillz",
+      "material": "To be specified",
+      "price_cents": 148000,
+      "compare_at_cents": 190000,
+      "stock": 1,
+      "sku": "SLYR-IMP-013",
+      "short_description": "Ornate baroque open-face filigree sculpted across upper and lower arches.",
+      "description": "Imported from the initial SLYR® upload. Temporary name and placeholder specs — update exact material, finish, and pricing in Admin.",
+      "is_featured": 1,
+      "is_best_seller": 1,
+      "is_new_arrival": 1,
+      "is_drop": 1,
+      "is_active": 1,
+      "created_at": "2026-12-20T00:31:12+00:00",
+      "specs": {},
+      "designs": [
+        "Signature"
+      ],
+      "finishes": [
+        "To be specified"
+      ],
+      "images": [
+        "/assets/images/products/slyr-prod-13-baroque-filigree.jpg"
+      ]
+    }
+  ]
+}
