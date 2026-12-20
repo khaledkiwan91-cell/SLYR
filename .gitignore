@@ -1,0 +1,22 @@
+# Python / virtualenvs
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local SQLite database & user uploads (not committed)
+data/slyr.db
+data/slyr.db-shm
+data/slyr.db-wal
+data/uploads/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log

@@ -5,7 +5,8 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = BASE_DIR / "frontend"
-DATA_DIR = BASE_DIR / "data"
+_IS_VERCEL = bool(os.environ.get("VERCEL"))
+DATA_DIR = Path("/tmp/slyr-data") if _IS_VERCEL else (BASE_DIR / "data")
 UPLOADS_DIR = DATA_DIR / "uploads"
 DB_PATH = Path(os.environ.get("SLYR_DB_PATH", str(DATA_DIR / "slyr.db")))
 
