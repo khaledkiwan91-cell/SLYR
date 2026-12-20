@@ -1,0 +1,280 @@
+/* ==========================================================================
+   SLYR® — Interactive Liquid Gradient (Three.js WebGL) Stylesheet
+   Palette:
+     Deep Burgundy:  #3B0715
+     Dark Burgundy:  #19050B
+     Black:          #080808
+     Chrome Silver:  #C8C8C8
+     Muted Silver:   #858585
+   ========================================================================== */
+
+:root {
+  --lg-deep-burgundy: #3b0715;
+  --lg-dark-burgundy: #19050b;
+  --lg-black: #080808;
+  --lg-chrome-silver: #c8c8c8;
+  --lg-muted-silver: #858585;
+}
+
+/* Primary Hero Container */
+#liquid-gradient-container,
+.liquid-gradient-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 72% at 24% 38%, rgba(59, 7, 21, 0.72) 0%, transparent 64%),
+    radial-gradient(ellipse 52% 60% at 78% 62%, rgba(200, 200, 200, 0.12) 0%, transparent 60%),
+    linear-gradient(135deg, var(--lg-black) 0%, var(--lg-dark-burgundy) 48%, var(--lg-black) 100%);
+}
+
+#liquid-gradient-container canvas,
+.liquid-gradient-layer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#liquid-gradient-container.is-ready canvas,
+.liquid-gradient-layer.is-ready canvas {
+  opacity: 1;
+}
+
+/* Subtle hero blend so the real editorial portrait harmonizes with the liquid shader */
+.slyr-hero {
+  position: relative;
+  min-height: 90vh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--lg-black);
+  display: flex;
+  align-items: center;
+}
+
+.slyr-hero .hero-slides {
+  z-index: 1;
+  mix-blend-mode: lighten;
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+.slyr-hero .hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 8, 8, 0.78) 0%,
+      rgba(25, 5, 11, 0.24) 44%,
+      rgba(8, 8, 8, 0.48) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 8, 8, 0.42) 0%,
+      transparent 28%,
+      transparent 74%,
+      rgba(8, 8, 8, 0.86) 100%
+    );
+}
+
+.slyr-hero .hero-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: calc(var(--header-height) + 2rem) 8% 5.5rem;
+  color: #ffffff;
+}
+
+.slyr-hero .slyr-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(5rem, 12.8vw, 11rem);
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.9rem;
+  background: linear-gradient(
+    140deg,
+    #ffffff 0%,
+    var(--lg-chrome-silver) 18%,
+    #525256 38%,
+    #f6f6f7 56%,
+    var(--lg-muted-silver) 76%,
+    #eceeef 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.72));
+  padding-right: 0.16em;
+}
+
+.slyr-hero .slyr-title sup {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.17em;
+  vertical-align: super;
+  margin-left: 0.08em;
+  color: var(--lg-chrome-silver);
+  -webkit-text-fill-color: var(--lg-chrome-silver);
+}
+
+.slyr-hero .slyr-tagline {
+  font-size: clamp(0.9rem, 1.6vw, 1.42rem);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(242, 239, 234, 0.95);
+  margin: 0 0 0.9rem;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+}
+
+.slyr-hero .slyr-slogan {
+  font-size: clamp(0.72rem, 0.96vw, 0.9rem);
+  font-weight: 400;
+  letter-spacing: 0.52em;
+  text-transform: uppercase;
+  color: var(--lg-chrome-silver);
+  margin: 0 0 2.3rem;
+}
+
+.slyr-hero .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.slyr-hero .shop-button,
+.slyr-hero .custom-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 32px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  z-index: 4;
+}
+
+.slyr-hero .shop-button {
+  background: linear-gradient(180deg, #e2e2e4 0%, var(--lg-chrome-silver) 100%);
+  color: var(--lg-black);
+  border: 1px solid #e4e4e6;
+}
+
+.slyr-hero .shop-button:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #d8d8dc 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(200, 200, 200, 0.16);
+}
+
+.slyr-hero .custom-button {
+  background: rgba(8, 8, 8, 0.42);
+  color: #ffffff;
+  border: 1px solid rgba(200, 200, 200, 0.52);
+  backdrop-filter: blur(6px);
+}
+
+.slyr-hero .custom-button:hover {
+  border-color: #ffffff;
+  background: rgba(59, 7, 21, 0.42);
+}
+
+/* Selective Reusable Liquid Host Sections */
+.liquid-host {
+  position: relative;
+  overflow: hidden;
+  background: var(--lg-black);
+}
+
+.liquid-host > .container,
+.liquid-host > .liquid-content {
+  position: relative;
+  z-index: 2;
+}
+
+.liquid-band-brand {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(5rem, 10vw, 8.5rem) 0;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+  text-align: center;
+}
+
+.liquid-band-brand .brand-statement-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.site-footer {
+  position: relative;
+  overflow: hidden;
+}
+
+.site-footer > .container {
+  position: relative;
+  z-index: 2;
+}
+
+#footer-liquid-container {
+  opacity: 0.48;
+}
+
+#collections-liquid-container {
+  opacity: 0.34;
+}
+
+#custom-liquid-container {
+  opacity: 0.62;
+}
+
+#brand-liquid-container {
+  opacity: 0.58;
+}
+
+/* Fallback static look when reduced motion is enabled */
+@media (prefers-reduced-motion: reduce) {
+  #liquid-gradient-container canvas,
+  .liquid-gradient-layer canvas {
+    display: none;
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 860px) {
+  .slyr-hero .hero-content {
+    padding: calc(var(--header-height) + 2rem) 6% 5rem;
+  }
+  .slyr-hero .hero-slides {
+    opacity: 0.48;
+  }
+}
+
+@media (max-width: 540px) {
+  .slyr-hero .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .slyr-hero .shop-button,
+  .slyr-hero .custom-button {
+    width: 100%;
+  }
+}

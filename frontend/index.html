@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SLYR® — Silver With An Attitude. | Custom Luxury Grillz</title>
+  <meta name="description" content="SLYR® creates custom luxury grillz and dental jewelry in .925 sterling silver, 14K/18K solid gold, and VVS1 diamonds. Silver With An Attitude. The World Is Ours.">
+  <meta property="og:title" content="SLYR® — Custom Luxury Grillz & Dental Jewelry">
+  <meta property="og:description" content="SILVER WITH AN ATTITUDE. THE WORLD IS OURS. Bespoke sterling silver, solid gold, and VVS diamond grillz.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/images/hero-1.jpg">
+  <meta name="theme-color" content="#060405">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23060405'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' fill='%23e6e8ec' font-family='Georgia,serif' font-style='italic' font-size='38'%3ES%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500;1,6..96,600;1,6..96,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/liquid-gradient.css">
+  <link rel="stylesheet" href="/css/hero-sequence.css">
+</head>
+<body>
+  <a href="#app" class="skip-link">Skip to main content</a>
+
+  <!-- Subtle analog 35mm film grain texture overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Minimal top loading bar -->
+  <div id="route-loader" class="route-loader" aria-hidden="true"></div>
+
+  <!-- Header Navigation -->
+  <header id="site-header" class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="/" data-link class="header-logo" aria-label="SLYR Home">
+        <span class="brand-mark-sm">SLYR<sup>®</sup></span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="/" data-link class="nav-link" data-nav="home">HOME</a>
+        <a href="/shop" data-link class="nav-link" data-nav="shop">SHOP</a>
+        <a href="/custom" data-link class="nav-link" data-nav="custom">CUSTOM</a>
+        <a href="/work" data-link class="nav-link" data-nav="work">OUR WORK</a>
+        <a href="/about" data-link class="nav-link" data-nav="about">ABOUT</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btn-search-open" class="icon-btn" type="button" aria-label="Search catalog">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-4.2-4.2"></path>
+          </svg>
+        </button>
+        <a href="/account" data-link id="btn-account-link" class="icon-btn" aria-label="Account">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5"></circle>
+            <path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"></path>
+          </svg>
+        </a>
+        <button id="btn-cart-open" class="icon-btn cart-btn" type="button" aria-label="Shopping bag">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M5 7h14l-1.2 13H6.2L5 7z"></path>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span id="header-cart-count" class="cart-count" hidden>0</span>
+        </button>
+        <button id="btn-mobile-menu" class="icon-btn mobile-only" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M3 7h18M3 12h18M3 17h18"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" data-close-mobile></div>
+    <div class="mobile-drawer-panel" role="dialog" aria-label="Mobile Navigation">
+      <div class="mobile-drawer-top">
+        <span class="brand-mark-sm">SLYR<sup>®</sup></span>
+        <button class="icon-btn" type="button" data-close-mobile aria-label="Close menu">&times;</button>
+      </div>
+      <nav class="mobile-nav-list">
+        <a href="/" data-link data-close-mobile>HOME</a>
+        <a href="/shop" data-link data-close-mobile>SHOP / COLLECTIONS</a>
+        <a href="/custom" data-link data-close-mobile>CUSTOM ORDER</a>
+        <a href="/work" data-link data-close-mobile>OUR WORK</a>
+        <a href="/how-it-works" data-link data-close-mobile>HOW IT WORKS</a>
+        <a href="/reviews" data-link data-close-mobile>REVIEWS</a>
+        <a href="/about" data-link data-close-mobile>ABOUT US</a>
+        <a href="/faq" data-link data-close-mobile>FAQ</a>
+        <a href="/track" data-link data-close-mobile>TRACK ORDER</a>
+        <a href="/contact" data-link data-close-mobile>CONTACT</a>
+        <a href="/account" data-link data-close-mobile>MY ACCOUNT</a>
+        <a href="/admin" data-link data-close-mobile id="mobile-admin-link" hidden>ADMIN DASHBOARD</a>
+      </nav>
+      <div class="mobile-drawer-foot">
+        <p class="eyebrow">SILVER WITH AN ATTITUDE.</p>
+        <p class="eyebrow muted">THE WORLD IS OURS.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Overlay -->
+  <div id="search-overlay" class="overlay-modal" aria-hidden="true">
+    <div class="overlay-backdrop" data-close-search></div>
+    <div class="search-panel" role="dialog" aria-label="Search SLYR catalog">
+      <div class="search-bar-row">
+        <input id="global-search-input" type="search" placeholder="Search silver fangs, 18K gold, VVS diamond..." autocomplete="off" aria-label="Search products">
+        <button type="button" class="icon-btn" data-close-search aria-label="Close search">&times;</button>
+      </div>
+      <div class="search-suggestions">
+        <span class="eyebrow muted">QUICK SEARCH:</span>
+        <button type="button" class="chip-btn" data-quick-search="silver">Silver</button>
+        <button type="button" class="chip-btn" data-quick-search="fang">Fangs</button>
+        <button type="button" class="chip-btn" data-quick-search="18K">18K Gold</button>
+        <button type="button" class="chip-btn" data-quick-search="diamond">VVS Diamond</button>
+        <button type="button" class="chip-btn" data-quick-search="star">Star Relief</button>
+      </div>
+      <div id="global-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Slide-out Cart Drawer -->
+  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true" aria-label="Shopping Bag">
+    <div class="cart-backdrop" data-close-cart></div>
+    <div class="cart-panel" role="dialog" aria-modal="true" aria-label="Your Shopping Bag">
+      <div class="cart-header">
+        <div>
+          <p class="eyebrow muted">YOUR VAULT</p>
+          <h2 class="cart-title">Shopping Bag</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-cart aria-label="Close shopping bag">&times;</button>
+      </div>
+      <div id="cart-drawer-body" class="cart-body"></div>
+      <div id="cart-drawer-footer" class="cart-footer"></div>
+    </div>
+  </aside>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="overlay-modal" aria-hidden="true">
+    <div class="overlay-backdrop" data-close-auth></div>
+    <div class="auth-panel" role="dialog" aria-modal="true" aria-label="Sign in or Register">
+      <button type="button" class="icon-btn auth-close" data-close-auth aria-label="Close dialog">&times;</button>
+      <div class="auth-brand">
+        <span class="brand-mark-md">SLYR<sup>®</sup></span>
+        <p class="eyebrow muted">MEMBER &amp; ATELIER ACCESS</p>
+      </div>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-auth-tab="login" role="tab" aria-selected="true">SIGN IN</button>
+        <button type="button" class="auth-tab" data-auth-tab="register" role="tab" aria-selected="false">CREATE ACCOUNT</button>
+      </div>
+      <form id="auth-login-form" class="auth-form">
+        <label class="field">
+          <span>Email Address</span>
+          <input type="email" name="email" required autocomplete="email" placeholder="you@domain.com">
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" name="password" required autocomplete="current-password" placeholder="••••••••">
+        </label>
+        <div id="auth-login-error" class="form-error" role="alert"></div>
+        <button type="submit" class="btn btn-chrome btn-full">SIGN IN</button>
+        <p class="auth-hint">Demo customer: <code>naya@example.com</code> / <code>SlyrMember!2026</code></p>
+      </form>
+      <form id="auth-register-form" class="auth-form" hidden>
+        <label class="field">
+          <span>Full Name</span>
+          <input type="text" name="full_name" required autocomplete="name" placeholder="Your full name">
+        </label>
+        <label class="field">
+          <span>Email Address</span>
+          <input type="email" name="email" required autocomplete="email" placeholder="you@domain.com">
+        </label>
+        <label class="field">
+          <span>Phone / WhatsApp (Optional)</span>
+          <input type="tel" name="phone" autocomplete="tel" placeholder="01012345678">
+        </label>
+        <label class="field">
+          <span>Password (min. 8 characters)</span>
+          <input type="password" name="password" required minlength="8" autocomplete="new-password" placeholder="Minimum 8 characters">
+        </label>
+        <div id="auth-register-error" class="form-error" role="alert"></div>
+        <button type="submit" class="btn btn-chrome btn-full">CREATE ACCOUNT</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Fullscreen Gallery Lightbox -->
+  <div id="lightbox" class="overlay-modal" aria-hidden="true">
+    <div class="overlay-backdrop" data-close-lightbox></div>
+    <div class="lightbox-panel" role="dialog" aria-modal="true" aria-label="Image preview">
+      <button type="button" class="icon-btn lightbox-close" data-close-lightbox aria-label="Close preview">&times;</button>
+      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox-caption">
+        <p id="lightbox-tag" class="eyebrow muted"></p>
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main SPA View Outlet -->
+  <main id="app" tabindex="-1"></main>
+
+  <!-- Global Editorial Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div id="footer-liquid-container" class="liquid-gradient-layer" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="/" data-link class="footer-logo">SLYR<sup>®</sup></a>
+          <p class="footer-desc">
+            Custom grillz and dental jewelry from the SLYR® collection.
+          </p>
+          <div class="footer-socials" aria-label="Social media links">
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="SLYR on Instagram">IG</a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="SLYR on TikTok">TT</a>
+            <a href="https://wa.me/12125550199" target="_blank" rel="noopener" aria-label="SLYR on WhatsApp">WA</a>
+            <a href="mailto:atelier@slyr.luxury" aria-label="Email SLYR Atelier">EM</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">SHOP</h4>
+          <a href="/shop" data-link>All Products</a>
+          <a href="/shop?collection=silver" data-link>Silver Grillz</a>
+          <a href="/shop?collection=custom" data-link>Custom Grillz</a>
+          <a href="/shop?collection=fang" data-link>Fang Grillz</a>
+          <a href="/shop?collection=diamond" data-link>Diamond Grillz</a>
+          <a href="/shop?collection=statement" data-link>Statement Pieces</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">MAISON</h4>
+          <a href="/about" data-link>About SLYR</a>
+          <a href="/how-it-works" data-link>How It Works</a>
+          <a href="/work" data-link>Our Work / Gallery</a>
+          <a href="/reviews" data-link>Reviews</a>
+          <a href="/track" data-link>Order Tracking</a>
+          <a href="/contact" data-link>Contact</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">CLIENT CARE</h4>
+          <a href="/faq" data-link>FAQ</a>
+          <a href="/policies/shipping" data-link>Shipping Policy</a>
+          <a href="/policies/returns" data-link>Return Policy</a>
+          <a href="/policies/privacy" data-link>Privacy Policy</a>
+          <a href="/policies/terms" data-link>Terms &amp; Conditions</a>
+          <a href="/admin" data-link>Admin Portal</a>
+        </div>
+      </div>
+
+      <div class="footer-statement">
+        <div class="footer-chrome-word">SLYR<sup>®</sup></div>
+        <p class="statement-tagline">SILVER WITH AN ATTITUDE.</p>
+        <p class="statement-slogan">THE WORLD IS OURS.</p>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 SLYR®. ALL RIGHTS RESERVED.</span>
+        <span>SILVER WITH AN ATTITUDE. · THE WORLD IS OURS.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/js/vendor/gsap.min.js"></script>
+  <script src="/js/vendor/ScrollTrigger.min.js"></script>
+  <script type="module" src="/js/app.js?v=2"></script>
+</body>
+</html>

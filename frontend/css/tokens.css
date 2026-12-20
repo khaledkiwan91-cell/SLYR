@@ -1,0 +1,88 @@
+/* SLYR® Design Token Architecture
+ * Derived directly from the visual reference aesthetic:
+ * Obsidian Black + Deep Velvet Burgundy + Liquid Chrome Silver + Editorial Off-White
+ */
+
+:root {
+  /* Palette — Brand & Surface */
+  --bg-void: #060405;
+  --bg-obsidian: #0b0708;
+  --bg-elevated: #120b0e;
+  --bg-card: #10090c;
+  --bg-burgundy-deep: #2c0810;
+  --bg-burgundy: #440d19;
+  --bg-burgundy-glow: #6d1527;
+
+  /* Text */
+  --text-primary: #f2efea;
+  --text-secondary: #cbc5bc;
+  --text-muted: #98928b;
+  --text-dim: #736d68;
+
+  /* Metallic Chrome */
+  --chrome-light: #f3f5f8;
+  --chrome-mid: #c1c6ce;
+  --chrome-dark: #6c7179;
+  --chrome-gradient: linear-gradient(
+    132deg,
+    #ffffff 0%,
+    #dfe3e8 18%,
+    #636870 42%,
+    #eef1f5 58%,
+    #888e97 78%,
+    #f6f7f9 100%
+  );
+  --chrome-btn-bg: linear-gradient(180deg, #dcdde0 0%, #bcbec2 100%);
+  --gold-accent: #c9a66b;
+
+  /* Borders & Hairlines */
+  --border-hairline: rgba(242, 239, 234, 0.14);
+  --border-strong: rgba(242, 239, 234, 0.34);
+  --border-burgundy: rgba(155, 34, 58, 0.48);
+
+  /* Semantic Status */
+  --status-paid: #7fd4a8;
+  --status-paid-bg: rgba(45, 134, 89, 0.18);
+  --status-pending: #e4c17a;
+  --status-pending-bg: rgba(181, 136, 48, 0.18);
+  --status-warn: #f08989;
+  --status-warn-bg: rgba(176, 39, 55, 0.22);
+  --status-info: #a8c4e8;
+  --status-info-bg: rgba(74, 118, 178, 0.18);
+
+  /* Typography */
+  --font-display: 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+  --space-10: 8.5rem;
+
+  /* Layout */
+  --container-max: 1400px;
+  --header-height: 78px;
+  --radius-none: 0px;
+  --radius-xs: 2px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 680ms;
+
+  /* Z-Layers */
+  --z-grain: 50;
+  --z-header: 100;
+  --z-drawer: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+}
