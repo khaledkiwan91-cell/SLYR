@@ -1,0 +1,14 @@
+[project]
+name = "slyr-website"
+version = "1.0.0"
+description = "SLYR® Custom Luxury Grillz & Dental Jewelry E-Commerce"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "python-multipart>=0.0.12",
+    "pydantic>=2.9.0",
+]
+
+[tool.vercel]
+entrypoint = "backend/main.py"
