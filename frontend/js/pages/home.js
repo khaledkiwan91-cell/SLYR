@@ -20,7 +20,7 @@ export async function renderHome(app) {
         <span id="slyr-seq-progress" class="slyr-seq-progress">001 / 192 · 0%</span>
       </div>
     </section>
-    <section class="section" style="padding-block:2rem"><div class="container"><div class="reveal" style="display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap;max-width:720px;margin:auto;padding:1.25rem 1.5rem;border:1px solid var(--border-strong);background:var(--bg-elevated)">
+    <section class="section" style="padding-block:2rem"><div class="container"><div class="reveal" style="display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap;max-width:720px;margin:auto">
       <img src="/assets/images/slyr-ai-filmmaker-icon.png" alt="SLYR AI Filmmaker icon with a neon red frame, filmmaker portrait, and film controls." style="display:block;width:150px;height:150px;object-fit:contain;flex:0 0 150px">
       <div style="text-align:left"><span class="section-kicker">SLYR — AI FILMMAKER KIT</span><p class="eyebrow muted" style="margin:.7rem 0 1rem">$25 · ONE-TIME PAYMENT</p><a href="https://whop.com/slyr-944c/slyr-ai-filmmaker-kit/" target="_blank" rel="noopener noreferrer" class="btn btn-chrome">SHOP NOW →</a></div>
     </div></div></section>
