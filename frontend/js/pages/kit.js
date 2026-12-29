@@ -7,7 +7,7 @@ export async function renderKit(app) {
         <div class="breadcrumb"><a href="/" data-link>SLYR</a><span>/</span><span>AI Creative Tools</span></div>
         <span class="section-kicker">SLYR — AI FILMMAKER KIT</span>
         <h1 style="max-width:900px">Make cinematic AI films.<br><em>Own your workflow.</em></h1>
-        <p class="section-subtitle" style="max-width:680px">A practical guide, tools, prompts, and workflows to take your film from concept to export. One payment of $25.</p>
+        <p class="section-subtitle" style="max-width:680px">A practical guide, tools, prompts, workflows, and step-by-step video lessons that teach you to use the kit from A to Z. One payment of $25.</p>
       </div>
     </section>
     <section class="section"><div class="container"><div class="split-editorial">
@@ -15,7 +15,7 @@ export async function renderKit(app) {
         <img src="/assets/images/slyr-ai-filmmaker-icon.png" alt="SLYR AI Filmmaker icon with a neon red frame, filmmaker portrait, and film controls." style="display:block;width:100%;height:100%;object-fit:contain">
       </div>
       <div class="reveal"><span class="section-kicker">THE COMPLETE CREATIVE WORKFLOW</span><h2 class="section-title">From first idea<br>to <em>final export.</em></h2>
-        <p class="pdp-desc">Learn a repeatable approach to making cinematic videos with AI. Build a visual direction, create and animate images, guide the camera, and bring scenes together into a finished film.</p>
+        <p class="pdp-desc">Follow clear, step-by-step video tutorials that teach you how to use the kit from A to Z. Learn to shape a visual direction, create and animate images, guide the camera, and bring scenes together into a finished film.</p>
         <div class="pdp-price-row" style="margin:1.4rem 0"><span class="pdp-price">$25</span><span class="eyebrow muted">ONE-TIME PAYMENT</span></div>
         <a href="#purchase" class="btn btn-chrome">BUY NOW — $25 →</a>
         <p class="eyebrow muted" style="margin-top:1rem">One-time payment · Secure checkout with Whop</p>
@@ -30,7 +30,7 @@ export async function renderKit(app) {
     </div></div></section>
     <section class="section section-burgundy"><div class="container"><div class="section-header-row"><div><span class="section-kicker">WHAT'S INCLUDED</span><h2 class="section-title">Your creative <em>toolkit.</em></h2></div></div>
       <div class="collections-grid">
-        <article class="review-card reveal"><span class="process-num">A</span><h3>Practical guide</h3><p>Clear instruction for designing a cinematic AI video workflow from concept through export.</p></article>
+        <article class="review-card reveal"><span class="process-num">A</span><h3>A-to-Z video tutorials</h3><p>Step-by-step lessons showing you how to use the kit, from your first idea through the final export.</p></article>
         <article class="review-card reveal"><span class="process-num">B</span><h3>Ready-to-use prompts</h3><p>Prompt frameworks for scenes, characters, camera movement, and visual consistency.</p></article>
         <article class="review-card reveal"><span class="process-num">C</span><h3>Workflow resources</h3><p>Helpful files and repeatable steps to plan, generate, organize, and finish your work.</p></article>
       </div>
