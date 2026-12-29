@@ -11,9 +11,8 @@ export async function renderKit(app) {
       </div>
     </section>
     <section class="section"><div class="container"><div class="split-editorial">
-      <div class="reveal" style="aspect-ratio:4/5;max-height:650px;display:grid;place-items:center;text-align:center;padding:2rem;background:radial-gradient(ellipse at 50% 42%,rgba(180,190,210,.2),transparent 28%),linear-gradient(145deg,#171116,#310d19 50%,#070608);border:1px solid var(--border-strong);position:relative;overflow:hidden">
-        <div style="position:absolute;inset:7%;border:1px solid rgba(255,255,255,.16);transform:perspective(800px) rotateY(-12deg) rotateX(6deg);box-shadow:0 0 100px rgba(191,201,220,.12),inset 0 0 70px rgba(191,201,220,.08)"></div>
-        <div style="position:relative"><span class="section-kicker">SLYR® / DIGITAL EDITION 001</span><div style="font:500 clamp(2.8rem,7vw,5.5rem)/.94 var(--font-display);margin:1rem 0">AI<br><em>FILMMAKER</em><br>KIT</div><span class="eyebrow muted">GUIDE · PROMPTS · WORKFLOWS</span></div>
+      <div class="reveal" style="aspect-ratio:9/10;max-height:760px;border:1px solid var(--border-strong);background:#100a0e;position:relative;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.42)">
+        <img src="/assets/images/slyr-ai-filmmaker-kit-poster.png" alt="SLYR AI Filmmaker Kit cover with the $25 one-time price and included resources." style="display:block;width:100%;height:100%;object-fit:contain">
       </div>
       <div class="reveal"><span class="section-kicker">THE COMPLETE CREATIVE WORKFLOW</span><h2 class="section-title">From first idea<br>to <em>final export.</em></h2>
         <p class="pdp-desc">Learn a repeatable approach to making cinematic videos with AI. Build a visual direction, create and animate images, guide the camera, and bring scenes together into a finished film.</p>

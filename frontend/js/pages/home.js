@@ -13,10 +13,8 @@ export async function renderHome(app) {
           <a href="/product/ai-filmmaker-kit" data-link class="btn btn-chrome">EXPLORE THE AI FILMMAKER KIT</a>
           <span class="eyebrow muted">$25 · ONE-TIME PAYMENT</span>
         </div>
-        <div class="reveal" style="margin:clamp(3rem,9vh,7rem) auto 0;max-width:960px;border:1px solid var(--border-strong);aspect-ratio:16/8;background:radial-gradient(ellipse at center,rgba(192,200,214,.17),transparent 38%),linear-gradient(145deg,#100a0e,#241018 52%,#090708);display:grid;place-items:center;position:relative;overflow:hidden;">
-          <div style="position:absolute;inset:8%;border:1px solid rgba(255,255,255,.12);transform:perspective(700px) rotateX(12deg) rotateY(-8deg);box-shadow:0 0 90px rgba(170,180,200,.09),inset 0 0 55px rgba(170,180,200,.06)"></div>
-          <div style="position:relative;text-align:center;padding:1rem"><span class="section-kicker">FROM IDEA TO FINAL CUT</span><div style="font-family:var(--font-display);font-size:clamp(2rem,6vw,5rem);line-height:1.05;margin:.6rem 0">MAKE THE<br><em>IMPOSSIBLE</em> MOVE.</div><span class="eyebrow muted">CINEMATIC AI WORKFLOWS · SLYR®</span></div>
-          <span style="position:absolute;bottom:1rem;left:1rem" class="eyebrow muted">AI FILMMAKER KIT / 001</span><span style="position:absolute;bottom:1rem;right:1rem" class="eyebrow muted">PREVIEW</span>
+        <div class="reveal" style="margin:clamp(3rem,9vh,7rem) auto 0;max-width:640px;border:1px solid var(--border-strong);aspect-ratio:9/10;background:#100a0e;position:relative;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.42);">
+          <img src="/assets/images/slyr-ai-filmmaker-kit-poster.png" alt="SLYR AI Filmmaker Kit cover: Stop Leasing Your Rendering, with the $25 one-time price and included Seedance guide, workflows, prompts, and resources." style="display:block;width:100%;height:100%;object-fit:contain;">
         </div>
       </div>
     </section>
