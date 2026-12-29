@@ -4,6 +4,7 @@ import { bindGlobalChrome } from './ui.js';
 import { createLiquidGradient } from './components/LiquidGradient.js';
 import { renderHome } from './pages/home.js';
 import { renderProduct, renderShop } from './pages/shop.js';
+import { renderKit } from './pages/kit.js';
 import { renderCustom } from './pages/custom.js';
 import { renderAbout, renderContact, renderFaq, renderHowItWorks, renderPolicy, renderReviews, renderWork } from './pages/editorial.js';
 import { renderAccount, renderCheckout, renderTrack } from './pages/commerce.js?v=2';
@@ -52,11 +53,14 @@ export async function navigate(rawUrl, push = true) {
 
   try {
     if (path === '/') {
-      document.title = 'SLYR® — Silver With An Attitude. | Custom Luxury Grillz';
+      document.title = 'SLYR® — Stop Leasing Your Rendering. | AI Creative Tools';
       activeCleanup = await renderHome(appEl);
     } else if (path === '/shop') {
       document.title = 'Shop Collections — SLYR®';
       await renderShop(appEl, query);
+    } else if (path === '/product/ai-filmmaker-kit') {
+      document.title = 'AI Filmmaker Kit — SLYR®';
+      await renderKit(appEl);
     } else if (path.startsWith('/product/')) {
       const slug = decodeURIComponent(path.replace('/product/', ''));
       document.title = `${slug.replace(/-/g, ' ')} — SLYR®`;
