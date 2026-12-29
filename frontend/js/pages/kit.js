@@ -12,7 +12,7 @@ export async function renderKit(app) {
     </section>
     <section class="section"><div class="container"><div class="split-editorial">
       <div class="reveal" style="aspect-ratio:9/10;max-height:760px;border:1px solid var(--border-strong);background:#100a0e;position:relative;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.42)">
-        <img src="/assets/images/slyr-ai-filmmaker-kit-poster.png" alt="SLYR AI Filmmaker Kit cover with the $25 one-time price and included resources." style="display:block;width:100%;height:100%;object-fit:contain">
+        <img src="/assets/images/slyr-ai-filmmaker-icon.png" alt="SLYR AI Filmmaker icon with a neon red frame, filmmaker portrait, and film controls." style="display:block;width:100%;height:100%;object-fit:contain">
       </div>
       <div class="reveal"><span class="section-kicker">THE COMPLETE CREATIVE WORKFLOW</span><h2 class="section-title">From first idea<br>to <em>final export.</em></h2>
         <p class="pdp-desc">Learn a repeatable approach to making cinematic videos with AI. Build a visual direction, create and animate images, guide the camera, and bring scenes together into a finished film.</p>

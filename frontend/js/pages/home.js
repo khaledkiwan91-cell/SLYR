@@ -21,7 +21,7 @@ export async function renderHome(app) {
       </div>
     </section>
     <section class="section" style="padding-bottom:0"><div class="container" style="display:grid;place-items:center"><div class="reveal" style="max-width:640px;width:100%;border:1px solid var(--border-strong);aspect-ratio:9/10;background:#100a0e;position:relative;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.42)">
-      <img src="/assets/images/slyr-ai-filmmaker-kit-poster.png" alt="SLYR AI Filmmaker Kit cover: Stop Leasing Your Rendering, with the $25 one-time price and included Seedance guide, workflows, prompts, and resources." style="display:block;width:100%;height:100%;object-fit:contain;">
+      <img src="/assets/images/slyr-ai-filmmaker-icon.png" alt="SLYR AI Filmmaker icon with a neon red frame, filmmaker portrait, and film controls." style="display:block;width:100%;height:100%;object-fit:contain;">
     </div></div></section>
     <section id="included" class="section section-burgundy"><div class="container">
       <div class="section-header-row reveal"><div><span class="section-kicker">THE DIGITAL PRODUCT</span><h2 class="section-title">SLYR — AI <em>Filmmaker Kit.</em></h2></div><span class="pdp-price">$25</span></div>
