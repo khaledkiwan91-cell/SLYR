@@ -1,23 +1,28 @@
 // SLYR® AI Creative Tools — digital product storefront
 import { observeReveals } from '../ui.js';
+import { initHeroSequence } from '../components/HeroSequence.js';
 
 export async function renderHome(app) {
   app.innerHTML = `
-    <section class="slyr-seq-hero" style="min-height:92svh;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 72% 38%,rgba(109,21,39,.52),transparent 38%),linear-gradient(135deg,#060405 12%,#19090e 58%,#060405 100%);">
-      <div aria-hidden="true" style="position:absolute;inset:0;opacity:.24;background:repeating-linear-gradient(118deg,transparent 0 8%,rgba(255,255,255,.04) 8.1%,transparent 8.3%);mask-image:linear-gradient(90deg,transparent,#000);pointer-events:none"></div>
-      <div class="container" style="position:relative;z-index:1;text-align:center;padding-block:8rem 5rem;">
-        <p class="section-kicker reveal">SLYR — AI CREATIVE TOOLS</p>
-        <h1 class="reveal" style="font-family:var(--font-display);font-size:clamp(3.2rem,10vw,9rem);font-weight:500;line-height:.92;letter-spacing:-.045em;margin:1.2rem 0 1.4rem;">STOP LEASING<br><em style="color:var(--chrome-mid)">YOUR RENDERING.</em></h1>
-        <p class="section-subtitle reveal" style="max-width:640px;margin:0 auto 2rem;">Build cinematic AI films with a practical kit of workflows, prompts, and tools. Pay once. Keep your copy and its included resources for life.</p>
-        <div class="reveal" style="display:flex;gap:1rem;justify-content:center;align-items:center;flex-wrap:wrap;">
-          <a href="/product/ai-filmmaker-kit" data-link class="btn btn-chrome">EXPLORE THE AI FILMMAKER KIT</a>
-          <span class="eyebrow muted">$25 · ONE-TIME PAYMENT</span>
-        </div>
-        <div class="reveal" style="margin:clamp(3rem,9vh,7rem) auto 0;max-width:640px;border:1px solid var(--border-strong);aspect-ratio:9/10;background:#100a0e;position:relative;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.42);">
-          <img src="/assets/images/slyr-ai-filmmaker-kit-poster.png" alt="SLYR AI Filmmaker Kit cover: Stop Leasing Your Rendering, with the $25 one-time price and included Seedance guide, workflows, prompts, and resources." style="display:block;width:100%;height:100%;object-fit:contain;">
+    <section id="slyr-seq-hero" class="slyr-seq-hero" aria-label="SLYR AI Creative Tools cinematic hero">
+      <canvas id="slyr-seq-canvas" class="slyr-seq-canvas" aria-hidden="true"></canvas>
+      <div class="slyr-seq-overlay" aria-hidden="true"></div>
+      <div class="slyr-seq-content">
+        <h1 class="slyr-seq-title">SLYR<sup>®</sup></h1>
+        <p class="slyr-seq-tagline">STOP LEASING YOUR RENDERING.</p>
+        <p class="slyr-seq-slogan">AI CREATIVE TOOLS · AI FILMMAKER KIT</p>
+        <div class="slyr-seq-actions">
+          <a href="/product/ai-filmmaker-kit" data-link class="slyr-seq-btn-primary">EXPLORE THE KIT · $25 →</a>
         </div>
       </div>
+      <div class="slyr-seq-footer">
+        <span class="slyr-seq-scroll-cue">↓ SCROLL TO REVEAL</span>
+        <span id="slyr-seq-progress" class="slyr-seq-progress">001 / 192 · 0%</span>
+      </div>
     </section>
+    <section class="section" style="padding-bottom:0"><div class="container" style="display:grid;place-items:center"><div class="reveal" style="max-width:640px;width:100%;border:1px solid var(--border-strong);aspect-ratio:9/10;background:#100a0e;position:relative;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.42)">
+      <img src="/assets/images/slyr-ai-filmmaker-kit-poster.png" alt="SLYR AI Filmmaker Kit cover: Stop Leasing Your Rendering, with the $25 one-time price and included Seedance guide, workflows, prompts, and resources." style="display:block;width:100%;height:100%;object-fit:contain;">
+    </div></div></section>
     <section id="included" class="section section-burgundy"><div class="container">
       <div class="section-header-row reveal"><div><span class="section-kicker">THE DIGITAL PRODUCT</span><h2 class="section-title">SLYR — AI <em>Filmmaker Kit.</em></h2></div><span class="pdp-price">$25</span></div>
       <div class="split-editorial"><div class="reveal"><p class="section-subtitle">A practical guide, ready-to-use prompts, and repeatable workflows for turning an idea into a finished cinematic AI video.</p><a href="/product/ai-filmmaker-kit" data-link class="btn btn-chrome">EXPLORE THE KIT →</a></div>
@@ -31,5 +36,12 @@ export async function renderHome(app) {
     <section class="section"><div class="container" style="text-align:center"><span class="section-kicker reveal">OWN THE KIT</span><h2 class="section-title reveal">Pay once. <em>Create on your terms.</em></h2><p class="section-subtitle reveal" style="margin:0 auto 1.5rem;max-width:650px">Your purchase gives lifetime access to this version of the kit and its listed resources. Third-party tools such as Seedance have their own plans, pricing, and availability.</p><a href="/product/ai-filmmaker-kit" data-link class="btn btn-chrome reveal">EXPLORE THE KIT — $25</a></div></section>
   `;
   observeReveals(app);
-  return () => {};
+  const cleanupHeroSeq = initHeroSequence(
+    document.getElementById('slyr-seq-hero'),
+    document.getElementById('slyr-seq-canvas'),
+    document.getElementById('slyr-seq-progress')
+  );
+  return () => {
+    if (typeof cleanupHeroSeq === 'function') cleanupHeroSeq();
+  };
 }
