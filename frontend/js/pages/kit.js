@@ -11,13 +11,13 @@ export async function renderKit(app) {
       </div>
     </section>
     <section class="section"><div class="container"><div class="split-editorial">
-      <div class="reveal" style="aspect-ratio:9/10;max-height:760px;border:1px solid var(--border-strong);background:#100a0e;position:relative;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.42)">
-        <img src="/assets/images/slyr-ai-filmmaker-icon.png" alt="SLYR AI Filmmaker icon with a neon red frame, filmmaker portrait, and film controls." style="display:block;width:100%;height:100%;object-fit:contain">
+      <div class="reveal" style="display:grid;place-items:center;align-self:center">
+        <img src="/assets/images/slyr-ai-filmmaker-icon.png" alt="SLYR AI Filmmaker icon with a neon red frame, filmmaker portrait, and film controls." style="display:block;width:min(230px,70vw);height:min(230px,70vw);object-fit:contain">
       </div>
       <div class="reveal"><span class="section-kicker">THE COMPLETE CREATIVE WORKFLOW</span><h2 class="section-title">From first idea<br>to <em>final export.</em></h2>
         <p class="pdp-desc">Follow clear, step-by-step video tutorials that teach you how to use the kit from A to Z. Learn to shape a visual direction, create and animate images, guide the camera, and bring scenes together into a finished film.</p>
         <div class="pdp-price-row" style="margin:1.4rem 0"><span class="pdp-price">$25</span><span class="eyebrow muted">ONE-TIME PAYMENT</span></div>
-        <a href="#purchase" class="btn btn-chrome">BUY NOW — $25 →</a>
+        <a href="https://whop.com/slyr-944c/slyr-ai-filmmaker-kit/" target="_blank" rel="noopener noreferrer" class="btn btn-chrome">SHOP NOW — $25 →</a>
         <p class="eyebrow muted" style="margin-top:1rem">One-time payment · Secure checkout with Whop</p>
         <div class="process-mini-list" style="margin-top:2rem">
           <div class="process-mini-item"><span class="process-num">01</span><div><h4>Text-to-video with Seedance</h4><p>Shape a scene from a written idea with structured prompts and practical shot planning.</p></div></div>
