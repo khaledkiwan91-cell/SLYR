@@ -18,7 +18,7 @@ export async function renderKit(app) {
         <p class="pdp-desc">Learn a repeatable approach to making cinematic videos with AI. Build a visual direction, create and animate images, guide the camera, and bring scenes together into a finished film.</p>
         <div class="pdp-price-row" style="margin:1.4rem 0"><span class="pdp-price">$25</span><span class="eyebrow muted">ONE-TIME PAYMENT</span></div>
         <a href="#purchase" class="btn btn-chrome">BUY NOW — $25 →</a>
-        <p class="eyebrow muted" style="margin-top:1rem">Instant access after confirmed payment · No SLYR subscription</p>
+        <p class="eyebrow muted" style="margin-top:1rem">One-time payment · Secure checkout with Whop</p>
         <div class="process-mini-list" style="margin-top:2rem">
           <div class="process-mini-item"><span class="process-num">01</span><div><h4>Text-to-video with Seedance</h4><p>Shape a scene from a written idea with structured prompts and practical shot planning.</p></div></div>
           <div class="process-mini-item"><span class="process-num">02</span><div><h4>Image-to-video</h4><p>Create a visual first, then guide movement and action while keeping the composition intentional.</p></div></div>
@@ -35,7 +35,7 @@ export async function renderKit(app) {
         <article class="review-card reveal"><span class="process-num">C</span><h3>Workflow resources</h3><p>Helpful files and repeatable steps to plan, generate, organize, and finish your work.</p></article>
       </div>
     </div></section>
-    <section id="purchase" class="section"><div class="container" style="max-width:760px;text-align:center"><span class="section-kicker">OWN THE PROCESS</span><h2 class="section-title">SLYR — AI Filmmaker Kit</h2><p class="section-subtitle">$25 USD · one-time payment</p><p class="section-subtitle">Lifetime access applies to this version of the kit and its specifically included resources. Seedance and other third-party services set their own prices, plans, and availability; no lifetime access to those services is included.</p><div style="margin-top:1.5rem"><button type="button" class="btn btn-chrome" disabled aria-describedby="purchase-note">PAYMENT SETUP IN PROGRESS</button></div><p id="purchase-note" class="eyebrow muted" style="margin-top:.8rem">Checkout will open when the payment provider and product files are connected.</p></div></section>
+    <section id="purchase" class="section"><div class="container" style="max-width:760px;text-align:center"><span class="section-kicker">OWN THE PROCESS</span><h2 class="section-title">SLYR — AI Filmmaker Kit</h2><p class="section-subtitle">$25 USD · one-time payment</p><p class="section-subtitle">Lifetime access applies to this version of the kit and its specifically included resources. Seedance and other third-party services set their own prices, plans, and availability; no lifetime access to those services is included.</p><div style="margin-top:1.5rem"><a class="btn btn-chrome" href="https://whop.com/slyr-944c/slyr-ai-filmmaker-kit/" target="_blank" rel="noopener noreferrer">BUY NOW — $25 →</a></div><p id="purchase-note" class="eyebrow muted" style="margin-top:.8rem">Secure one-time checkout hosted by Whop.</p></div></section>
   `;
   observeReveals(app);
 }
