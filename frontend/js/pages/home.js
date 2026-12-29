@@ -26,15 +26,14 @@ export async function renderHome(app) {
     </div></div></section>
     <section id="included" class="section section-burgundy"><div class="container">
       <div class="section-header-row reveal"><div><span class="section-kicker">THE DIGITAL PRODUCT</span><h2 class="section-title">SLYR — AI <em>Filmmaker Kit.</em></h2></div><span class="pdp-price">$25</span></div>
-      <div class="split-editorial"><div class="reveal"><p class="section-subtitle">A practical guide, ready-to-use prompts, repeatable workflows, and step-by-step video tutorials that teach you how to use the kit from A to Z.</p><a href="/product/ai-filmmaker-kit" data-link class="btn btn-chrome">EXPLORE THE KIT →</a></div>
+      <div class="split-editorial"><div class="reveal"><p class="section-subtitle">Step-by-step video lessons across three tracks: create cinematic AI films, build an Instagram account and content plan for reach, then create a digital product and launch it through your own website.</p><a href="/product/ai-filmmaker-kit" data-link class="btn btn-chrome">EXPLORE THE KIT →</a></div>
       <div class="reveal"><div class="process-mini-list">
-        <div class="process-mini-item"><span class="process-num">01</span><div><h4>Build a visual story</h4><p>Plan shots and create images that establish a cinematic direction.</p></div></div>
-        <div class="process-mini-item"><span class="process-num">02</span><div><h4>Bring scenes to life</h4><p>Use Seedance text-to-video and image-to-video workflows, with prompts for camera movement and transitions.</p></div></div>
-        <div class="process-mini-item"><span class="process-num">03</span><div><h4>Keep characters consistent</h4><p>Use a repeatable process for references, character details, and shot continuity.</p></div></div>
-        <div class="process-mini-item"><span class="process-num">04</span><div><h4>Finish and export</h4><p>Follow a start-to-finish workflow from the first idea through the final video export.</p></div></div>
+        <div class="process-mini-item"><span class="process-num">01</span><div><h4>Make cinematic AI videos</h4><p>Plan scenes, create and animate images, guide camera movement, and finish a video from idea to export.</p></div></div>
+        <div class="process-mini-item"><span class="process-num">02</span><div><h4>Prepare an Instagram account to grow</h4><p>Clarify your niche and profile, plan Reels with strong hooks, and build a consistent content schedule.</p></div></div>
+        <div class="process-mini-item"><span class="process-num">03</span><div><h4>Create and sell a digital product</h4><p>Shape an offer, make a simple website, set up checkout and delivery, then promote and improve it.</p></div></div>
       </div></div></div>
     </div></section>
-    <section class="section"><div class="container" style="text-align:center"><span class="section-kicker reveal">OWN THE KIT</span><h2 class="section-title reveal">Pay once. <em>Create on your terms.</em></h2><p class="section-subtitle reveal" style="margin:0 auto 1.5rem;max-width:650px">Your purchase gives lifetime access to this version of the kit and its listed resources. Third-party tools such as Seedance have their own plans, pricing, and availability.</p><a href="/product/ai-filmmaker-kit" data-link class="btn btn-chrome reveal">EXPLORE THE KIT — $25</a></div></section>
+    <section class="section"><div class="container" style="text-align:center"><span class="section-kicker reveal">OWN THE KIT</span><h2 class="section-title reveal">Pay once. <em>Create on your terms.</em></h2><p class="section-subtitle reveal" style="margin:0 auto 1.5rem;max-width:650px">Your purchase gives lifetime access to this version of the kit and its listed resources. Third-party tools such as Seedance have their own plans, pricing, and availability. No specific reach, virality, or income is guaranteed.</p><a href="/product/ai-filmmaker-kit" data-link class="btn btn-chrome reveal">EXPLORE THE KIT — $25</a></div></section>
   `;
   observeReveals(app);
   const cleanupHeroSeq = initHeroSequence(
